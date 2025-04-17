@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <title>Tea Remedy Finder</title>
   <style>
-    body { font-family: sans-serif; padding: 2rem; max-width: 600px; margin: auto; }
+    body { font-family: sans-serif; padding: 2rem; max-width: 600px; margin: auto; 
+    background: url (https://cdn.glitch.global/0dd7c291-4e0d-4545-9c38-dfcf17ca3a26/MJ%20TOP.jpeg?v=1744931321889)    
+    }
     input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; }
     button { padding: 0.5rem 1rem; }
     .result { margin-bottom: 1.5rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
@@ -12,14 +14,12 @@
 </head>
 <body>
   <h1>🌿 Tea Remedy Finder</h1>
+
   <input id="query" placeholder="e.g. Stress.. Cough...Heartburn" />
   <button onclick="search()">Search</button>
 
   <div id="results"></div>
   
-   <section class="image-grid">
-     <img src= 
-
   <script>
     async function search() {
       const query = document.getElementById("query").value;
