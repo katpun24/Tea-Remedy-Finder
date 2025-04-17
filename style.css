@@ -93,7 +93,9 @@ a:not(.btn--remix):visited {
 
 body {
   font-family: HK Grotesk;
-  background-color: var(--color-bg);
+
+  background-image: (https://cdn.glitch.global/0dd7c291-4e0d-4545-9c38-dfcf17ca3a26/MJ%20TOP.jpeg?v=1744931321889);
+  
 }
 
 /* Page structure */
