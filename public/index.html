@@ -3,46 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <title>Tea Remedy Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: sans-serif; padding: 2rem; max-width: 600px; margin: auto; 
-    background: url (https://cdn.glitch.global/0dd7c291-4e0d-4545-9c38-dfcf17ca3a26/MJ%20TOP.jpeg?v=1744931321889)    
+    html {
+      min-height: 100%;
+      color: #3a332c;
+      background: linear-gradient(145deg, #f6efe4 0%, #e7cfc0 34%, #ddd4a4 62%, #f0ddd4 100%);
     }
-    input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; }
-    button { padding: 0.5rem 1rem; }
-    .result { margin-bottom: 1.5rem; border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
+    html::before {
+      content: "";
+      position: fixed;
+      inset: -25%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(closest-side, rgba(231, 183, 174, 0.85), transparent 72%),
+        radial-gradient(closest-side, rgba(240, 226, 182, 0.8), transparent 70%),
+        radial-gradient(closest-side, rgba(201, 196, 138, 0.72), transparent 74%),
+        radial-gradient(closest-side, rgba(228, 194, 180, 0.78), transparent 70%);
+      background-repeat: no-repeat;
+      background-size: 58% 58%, 52% 52%, 64% 64%, 50% 50%;
+      animation: ripple 42s ease-in-out infinite;
+    }
+    html::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      background-image: url("/riso-grain.png");
+      background-size: 420px 420px;
+      mix-blend-mode: multiply;
+    }
+    @keyframes ripple {
+      0%, 100% { background-position: 6% 8%, 72% 6%, 8% 74%, 80% 68%; }
+      50% { background-position: 24% 26%, 56% 22%, 26% 56%, 62% 84%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html::before { animation: none; }
+    }
+    body {
+      position: relative;
+      z-index: 1;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      padding: 2.2rem 1.5rem 3rem;
+      max-width: 680px;
+      margin: 2rem auto;
+      color: #3a332c;
+      background: rgba(251, 247, 240, 0.3);
+      border: 1px solid rgba(122, 96, 72, 0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #8d6a62;
+    }
+    h1 {
+      margin: 0 0 1.4rem;
+      font-family: "Bodoni Moda", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(3rem, 8vw, 4.8rem);
+      line-height: 0.9;
+      text-align: center;
+      color: #3f382f;
+    }
+    h1 .script {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: 1.15em;
+      color: #a56d66;
+    }
+    form { text-align: center; }
+    input {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.9rem;
+      box-sizing: border-box;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      color: #3a332c;
+      background: #fffdf8;
+      border: 1px solid #c4b496;
+    }
+    input::placeholder { color: #9a8b78; }
+    button {
+      padding: 0.55rem 1.4rem;
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #4a4036;
+      background: #fffdf8;
+      border: 1px solid #a56d66;
+      cursor: pointer;
+    }
+    button:hover { background: #f3e6df; }
+    .result {
+      margin-top: 1.4rem;
+      padding: 1rem 0 1.1rem;
+      border-top: 1px solid #e0d3c2;
+    }
+    .result h3 {
+      margin: 0 0 0.45rem;
+      font-family: "Bodoni Moda", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 2rem;
+      line-height: 1.05;
+      color: #3f382f;
+    }
+    .result h4 {
+      margin: 1rem 0 0.2rem;
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 400;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8d6a62;
+    }
+    .result ul { margin: 0.2rem 0 0; padding-left: 1.15rem; }
+    .result li { margin: 0.15rem 0; font-size: 1.15rem; }
+    .study {
+      margin: 0.7rem 0 0;
+      padding: 0.75rem 0.85rem;
+      background: #fffdf8;
+      border: 1px solid #e0d3c2;
+    }
+    .study a {
+      color: #6d4c46;
+      font-family: "Bodoni Moda", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 1.15rem;
+      line-height: 1.25;
+    }
+    .study p { margin: 0.35rem 0 0; }
+    .meta, .note, #status {
+      font-family: "Josefin Sans", sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: #6f6256;
+    }
+    #status { min-height: 1.2rem; text-align: center; }
+    .note { margin: 0.5rem 0 0; }
   </style>
 </head>
 <body>
-  <h1>🌿 Tea Remedy Finder</h1>
+  <p class="eyebrow">Herbal remedies</p>
+  <h1>Tea Remedy <span class="script">Finder</span></h1>
 
-  <input id="query" placeholder="e.g. Stress.. Cough...Heartburn" />
-  <button onclick="search()">Search</button>
+  <form id="search-form">
+    <input id="query" placeholder="e.g. Stress.. Cough...Heartburn" />
+    <button type="submit">Search</button>
+  </form>
 
+  <p id="status"></p>
   <div id="results"></div>
   
   <script>
+    function toItems(value) {
+      if (Array.isArray(value)) return value.map(item => String(item).trim()).filter(Boolean);
+      return String(value || "")
+        .split(/\n|●/)
+        .flatMap(part => part.split(","))
+        .map(part => part.trim())
+        .filter(Boolean);
+    }
+
+    function labeledList(label, items) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = label;
+      section.appendChild(heading);
+
+      const list = document.createElement("ul");
+      items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+      return section;
+    }
+
+    function studiesSection(studies) {
+      const section = document.createElement("section");
+      const heading = document.createElement("h4");
+      heading.textContent = "Clinical studies";
+      section.appendChild(heading);
+
+      if (!studies || studies.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "note";
+        empty.textContent = "No closely matching clinical trials were found for this remedy.";
+        section.appendChild(empty);
+        return section;
+      }
+
+      studies.forEach((study) => {
+        const card = document.createElement("article");
+        card.className = "study";
+
+        const title = document.createElement("a");
+        title.href = study.url;
+        title.target = "_blank";
+        title.rel = "noopener noreferrer";
+        title.textContent = study.title;
+        card.appendChild(title);
+
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        const conditions = (study.conditions || []).slice(0, 3).join(", ");
+        meta.textContent = [study.nctId, study.status, conditions].filter(Boolean).join(" · ");
+        card.appendChild(meta);
+
+        if (study.summary) {
+          const summary = document.createElement("p");
+          summary.textContent = study.summary;
+          card.appendChild(summary);
+        }
+        section.appendChild(card);
+      });
+
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "From ClinicalTrials.gov. These records are research context, not medical advice.";
+      section.appendChild(note);
+      return section;
+    }
+
+    function runSearch(event) {
+      event.preventDefault();
+      search();
+    }
+
+    document.getElementById("search-form").addEventListener("submit", runSearch);
+    document.getElementById("query").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") runSearch(event);
+    });
+
     async function search() {
       const query = document.getElementById("query").value;
-      const res = await fetch("/search", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query })
-      });
-      const data = await res.json();
+      const status = document.getElementById("status");
       const resultsDiv = document.getElementById("results");
+      status.textContent = "Searching remedies and clinical trials...";
       resultsDiv.innerHTML = "";
+      let data = [];
+      try {
+        const res = await fetch("/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+        data = await res.json();
+      } catch (error) {
+        status.textContent = "Search failed. Check that the server is running and try again.";
+        return;
+      }
+      status.textContent = "";
 
-      if (data.length === 0) {
+      if (!Array.isArray(data) || data.length === 0) {
         resultsDiv.innerHTML = "<p>No results found. Try something else!</p>";
       } else {
         data.forEach(item => {
           const div = document.createElement("div");
           div.className = "result";
-          div.innerHTML = `
-            <h3>${item.title}</h3>
-            <strong>Ingredients:</strong><br>${item.ingredients}<br><br>
-            <strong>Method:</strong><br>${item.method}
-          `;
+
+          const title = document.createElement("h3");
+          title.textContent = item.title;
+          div.appendChild(title);
+
+          div.appendChild(labeledList("Ingredients", toItems(item.ingredients)));
+          div.appendChild(labeledList("Method", toItems(item.method)));
+          div.appendChild(studiesSection(item.studies));
           resultsDiv.appendChild(div);
         });
       }
