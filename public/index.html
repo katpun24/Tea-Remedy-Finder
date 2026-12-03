@@ -48,15 +48,31 @@
     body {
       position: relative;
       z-index: 1;
+      isolation: isolate;
       font-family: "Cormorant Garamond", Georgia, serif;
       padding: 2.2rem 1.5rem 3rem;
       max-width: 680px;
       margin: 2rem auto;
       color: #3a332c;
-      background: rgba(251, 247, 240, 0.3);
-      border: 1px solid rgba(122, 96, 72, 0.18);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: none;
+      border: none;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -3.5rem -2.75rem;
+      background: rgba(251, 247, 240, 0.1);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      mask-composite: intersect;
     }
     .eyebrow {
       margin: 0 0 0.35rem;

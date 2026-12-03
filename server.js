@@ -1,6 +1,5 @@
 const express = require("express");
 const fs = require("fs");
-const Fuse = require("fuse.js");
 const app = express();
 const PORT = process.env.PORT || 3000;
 const TRIALS_API = "https://clinicaltrials.gov/api/v2/studies";
@@ -8,12 +7,6 @@ const studyCache = new Map();
 
 // Load remedy data
 const remedies = JSON.parse(fs.readFileSync("./remedies.json", "utf-8"));
-
-// Set up Fuse.js for fuzzy searching
-const fuse = new Fuse(remedies, {
-  keys: ["title", "ingredients", "method"],
-  threshold: 0.3
-});
 
 app.use(express.static("public"));
 app.use(express.json());
@@ -146,11 +139,25 @@ async function studiesFor(query, remedy) {
   return [];
 }
 
+function titleMatches(title, query) {
+  const normalizedTitle = normalizeText(title).toLowerCase();
+  const words = normalizeText(query).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return words.length > 0 && words.every((word) => normalizedTitle.includes(word));
+}
+
 app.post("/search", async (req, res) => {
   const query = String(req.body.query || "").trim();
   if (!query) return res.json([]);
 
-  const matches = fuse.search(query).slice(0, 5).map((result) => result.item);
+  const phrase = normalizeText(query).toLowerCase();
+  const matches = remedies
+    .filter((item) => titleMatches(item.title, query))
+    .sort((a, b) => {
+      const aTitle = normalizeText(a.title).toLowerCase();
+      const bTitle = normalizeText(b.title).toLowerCase();
+      return aTitle.indexOf(phrase) - bTitle.indexOf(phrase);
+    })
+    .slice(0, 5);
   const results = await Promise.all(matches.map(async (item) => {
     const { raw_text, ...remedy } = item;
     return { ...remedy, studies: await studiesFor(query, remedy) };
